@@ -1,0 +1,80 @@
+AI Hiring Pipeline: Backend Engineering Assignment 
+Time: 48 hours | Submit: GitHub link + 5 min video walkthrough 
+About the Role 
+You will build AI-powered backend systems for an automated hiring platform. The platform 
+moves candidates through screening stages, scores them using LLMs, and surfaces 
+decisions to recruiters. Think of it as an AI recruiter that handles thousands of applicants 
+with minimal human intervention. 
+We need someone who writes production-grade backend code, integrates LLMs into real 
+workflows, and thinks in systems. 
+Context 
+An automated hiring system works as a stage-based pipeline. A candidate applies for a role, 
+answers screening questions, gets scored by AI, and is bucketed into outcomes (Advance / 
+Hold / Reject). Each role has a config that defines what skills matter, what constraints are 
+non-negotiable, and how scoring works. 
+Your job: build the backend engine that powers this. 
+The Assignment: 3 Tasks 
+Task 1: Candidate Screening API with LLM Evaluation 
+Build a REST API where a candidate submits their profile for a specific role. The system 
+should: 
+● Accept candidate data: name, phone (unique key), skills, years of experience, 
+location, and a short free-text pitch (2-3 sentences on why they are a fit) 
+● Load the role config (JSON file) that defines: required skills, minimum experience, 
+location constraints, and evaluation criteria 
+● Use an LLM (OpenAI / Gemini / Claude API, your choice) to evaluate the candidate's 
+free-text pitch against the role's evaluation criteria 
+● Return a structured response: eligibility status (Eligible / Ineligible), LLM score 
+(0-100), reasoning summary, and which constraints passed or failed 
+The LLM evaluation must be real, not mocked. The prompt you write to the LLM matters. 
+Include it in your repo. 
+Task 2: Multi-Stage State Machine with Persistence 
+Build a pipeline engine where candidates move through 3 stages: 
+● Stage 1 - Intake: Candidate record is created, validated, and de-duplicated by phone 
+number 
+● Stage 2 - AI Screen: The LLM evaluation from Task 1 runs automatically on entry. 
+Eligible candidates advance. Ineligible ones are rejected with a reason. 
+● Stage 3 - Decision Bucket: Eligible candidates are auto-bucketed based on their 
+LLM score: 
+○ Score 80+: Advance (strong fit, move to interview) 
+○ Score 50-79: Hold (review needed, surface to recruiter) 
+○ Below 50: Reject (with suggested alternate roles if available) 
+Requirements: 
+● Every stage transition must be logged with timestamp and reason 
+● A candidate's current stage and full history must be queryable via API 
+● If a candidate applies to multiple roles, each application tracks independently but 
+candidate identity (phone) is shared 
+● Use a real database (SQLite or Postgres, not in-memory) 
+Task 3: Recruiter Dashboard API 
+Build API endpoints that power a recruiter's view: 
+● GET /dashboard/role/{role_id} returns all candidates for a role, grouped by 
+bucket (Advance / Hold / Reject), with scores and LLM reasoning 
+● GET /dashboard/candidate/{phone} returns a candidate's full history across 
+all roles, stage transitions, and scores 
+● POST /dashboard/override lets a recruiter manually override a bucket decision 
+(e.g., move a Hold to Advance) with a mandatory reason. The override must be 
+logged in the audit trail. 
+What to Submit 
+GitHub Repo: 
+● Working backend with a README  
+● Sample role config JSONs for "Senior Electromechanical Engineer" and "Senior 
+Quantity Surveyor" with different requirements 
+● Postman collection or curl examples so we can test your endpoints 
+Video Recording (5 min max): 
+● Hit your APIs live. Show a candidate going from intake to bucket. 
+● Explain your data model and key design choices 
+● Show the recruiter dashboard and an override. 
+Evaluation Criteria 
+Criteria 
+Weight 
+LLM integration quality (prompt design, structured output parsing, error handling) 35% 
+State machine correctness (transitions, persistence, audit trail, edge cases) 
+API design and code quality (RESTful, clean structure, readable, documented) 
+Loom walkthrough (clarity, systems thinking, scaling awareness) 
+35% 
+20% 
+10% 
+Ground Rules 
+● Use any backend language/framework you want 
+● You must use a real LLM API (free tiers work, include setup instructions) 
+● Basic frontend required.  
+● We will clone your repo and run it. If it does not start, that is a problem. 

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "backend-engineer",
+    "title": "Backend Engineer",
+    "requiredSkills": "Python, ML systems, API Deployment, Node.js",
+    "minExperience": 3,
+    "locationConstraint": "Remote / San Francisco",
+    "evaluationCriteria": "Experience with ML systems and API deployment is highly prioritized."
+  },
+  {
+    "id": "sr-electromechanical-engineer",
+    "title": "Senior Electromechanical Engineer",
+    "requiredSkills": "Robotics, PLC Programming, C++, CAD",
+    "minExperience": 7,
+    "locationConstraint": "On-site: Boston, MA",
+    "evaluationCriteria": "Strong background in robotics and factory automation."
+  },
+  {
+    "id": "sr-quantity-surveyor",
+    "title": "Senior Quantity Surveyor",
+    "requiredSkills": "Cost Estimation, Procurement, Contract Law",
+    "minExperience": 5,
+    "locationConstraint": "London, UK",
+    "evaluationCriteria": "Experience with UK construction regulations and RICS standards."
+  }
+]

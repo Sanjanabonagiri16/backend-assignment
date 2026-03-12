@@ -1,0 +1,9 @@
+{
+  "id": "sr-electromechanical-engineer",
+  "title": "Senior Electromechanical Engineer",
+  "description": "Expert in hardware-software integration.",
+  "requiredSkills": "Robotics, PLC Programming, C++, CAD",
+  "minExperience": 7,
+  "locationConstraint": "On-site: Boston, MA",
+  "evaluationCriteria": "Strong background in robotics and factory automation."
+}

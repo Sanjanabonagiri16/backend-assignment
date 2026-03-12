@@ -1,0 +1,9 @@
+{
+  "id": "backend-engineer",
+  "title": "Backend Engineer",
+  "description": "Responsible for building AI-powered backend systems.",
+  "requiredSkills": "Python, ML systems, API Deployment, Node.js",
+  "minExperience": 3,
+  "locationConstraint": "Remote / San Francisco",
+  "evaluationCriteria": "Experience with ML systems and API deployment is highly prioritized."
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Alice Smith",
+  "phone": "+447700900123",
+  "skills": "Quantity Surveying, Cost Estimation, RICS, NEC Contracts",
+  "yearsOfExperience": 7,
+  "location": "London, UK",
+  "pitch": "I have led large-scale infrastructure projects in London and I am RICS certified. I have a deep understanding of NEC contracts and UK construction regulations.",
+  "roleId": "sr-quantity-surveyor"
+}
